@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #051430;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #051430;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #041026;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.6);
+}
+
+@layer components {
+  /* Pointer-tracked radial light-tracing card surface (zero backdrop-filter over WebGL) */
+  .hud-trace-card {
+    position: relative;
+    overflow: hidden;
+    background-image: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(56, 189, 248, 0.14),
+      rgba(30, 64, 175, 0.04) 45%,
+      transparent 70%
+    );
+  }
+
+  .hud-trace-card--amber {
+    background-image: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(251, 191, 36, 0.14),
+      rgba(56, 189, 248, 0.04) 45%,
+      transparent 70%
+    );
+  }
+
+  .hud-trace-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      220px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(125, 211, 252, 0.72),
+      rgba(56, 189, 248, 0.18) 45%,
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .hud-trace-card--amber::before {
+    background: radial-gradient(
+      220px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(252, 211, 77, 0.78),
+      rgba(245, 158, 11, 0.18) 45%,
+      transparent 72%
+    );
+  }
+
+  .hud-trace-card--emerald {
+    background-image: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(52, 211, 153, 0.14),
+      rgba(16, 185, 129, 0.04) 45%,
+      transparent 70%
+    );
+  }
+
+  .hud-trace-card--emerald::before {
+    background: radial-gradient(
+      220px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(110, 231, 183, 0.78),
+      rgba(52, 211, 153, 0.18) 45%,
+      transparent 72%
+    );
+  }
+
+  .hud-trace-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Crisp 10px HUD corner brackets without nested DOM wrapper clutter */
+  .hud-corners::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    pointer-events: none;
+    border-radius: 6px;
+    --hc: var(--hud-corner-color, rgba(56, 189, 248, 0.65));
+    background:
+      linear-gradient(var(--hc), var(--hc)) top left / 10px 1.5px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) top left / 1.5px 10px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) top right / 10px 1.5px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) top right / 1.5px 10px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) bottom left / 10px 1.5px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) bottom left / 1.5px 10px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) bottom right / 10px 1.5px no-repeat,
+      linear-gradient(var(--hc), var(--hc)) bottom right / 1.5px 10px no-repeat;
+  }
+}
+
+@keyframes scrollCueBeam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(210%);
+    opacity: 0;
+  }
+}
+
+.scroll-cue-beam {
+  animation: scrollCueBeam 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes circuitTraceSweep {
+  0% {
+    stroke-dashoffset: 520;
+    opacity: 0.15;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.15;
+  }
+}
+
+.circuit-trace-packet {
+  stroke-dasharray: 84 436;
+  animation: circuitTraceSweep 3.8s linear infinite;
+}
+
+.circuit-trace-packet--reverse {
+  animation-direction: reverse;
+  animation-duration: 4.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-beam {
+    animation: none;
+    transform: translateY(25%);
+    opacity: 0.7;
+  }
+
+  .circuit-trace-packet {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.45;
+  }
+}
+
